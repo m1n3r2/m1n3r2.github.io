@@ -1,286 +1,76 @@
 <!doctype html>
-<html>
-<head>
+<html lang="en">
+  <head>
     <meta charset="utf-8">
-    <meta name="keywords" content="">
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-	<meta name="robots" content="index, follow">
-    <link rel="shortcut icon" type="image/png" href="favicon.png">
-    
-	<link rel="stylesheet" type="text/css" href="./css/bootstrap.min.css?4727">
-	<link rel="stylesheet" type="text/css" href="style.css?3343">
-	<link rel="stylesheet" type="text/css" href="./css/all.min.css">
-	<link rel="stylesheet" type="text/css" href="./css/ionicons.min.css">
-	
-    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Professional portfolio of Tamás Pardy: biomedical engineer, researcher, educator and deeptech founder.">
+    <meta name="theme-color" content="#f4f0e8">
+    <title>Tamás Pardy — Engineering biotech instrumentation</title>
+    <link rel="icon" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="Tamás Pardy home"><span class="brand-mark">TP</span><span class="brand-name">Tamás Pardy</span></a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#experience">Career</a><a href="#service">Teaching &amp; service</a>
+        </nav>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
+        <a class="header-cta" href="#connect">Connect <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
 
+    <main id="top">
+      <section class="hero shell" id="about" aria-labelledby="profile-name">
+        <div class="hero-copy">
+          <p class="eyebrow">Engineering biotech instrumentation for more accessible laboratories</p>
+          <h1 id="profile-name">Tamás Pardy</h1>
+          <p class="hero-role" id="profile-role">Assistant Professor · Deeptech founder · Biomedical engineer</p>
+          <p class="hero-location" id="profile-location">Tallinn, Estonia · Budapest, Hungary</p>
+          <p class="hero-intro" id="profile-intro">I am a biomedical engineer, researcher and educator working at the intersection of droplet microfluidics, medical devices and intelligent instrumentation.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#projects">Explore the work <span aria-hidden="true">↓</span></a><a class="button button-quiet" href="#connect">Public links <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <aside class="hero-aside" aria-label="Professional focus">
+          <figure class="profile-photo"><img src="img/IMP_2566.jpg" alt="Portrait of Tamás Pardy in a laboratory setting"><figcaption>Biomedical engineer · researcher · educator</figcaption></figure>
+          <div class="quote-card"><span class="quote-mark">“</span><p id="profile-quote">Biotech in droplets, for every lab.</p></div>
+          <div class="focus-card"><p class="kicker">At a glance</p><ul id="focus-list"></ul></div>
+        </aside>
+      </section>
 
-    
-<!-- Analytics -->
- 
-<!-- Analytics END -->
-    
-</head>
-<body>
+      <section class="metrics-band" aria-label="Portfolio snapshot"><div class="shell metrics" id="metrics"></div></section>
 
-<!-- Preloader -->
-<div id="page-loading-blocs-notifaction" class="page-preloader"></div>
-<!-- Preloader END -->
+      <section class="section shell" id="projects" aria-labelledby="projects-heading">
+        <div class="section-heading split-heading"><div><p class="eyebrow">Selected work</p><h2 id="projects-heading">Projects with a path from research to use.</h2></div><p class="section-note">A record of platforms, funded research and teaching projects spanning droplet automation, diagnostics, BioMEMS and sustainable electronics.</p></div>
+        <div class="filters" id="project-filters" aria-label="Filter projects"></div><p class="result-count" id="project-count" aria-live="polite"></p><div class="project-grid" id="project-grid"></div>
+      </section>
 
+      <section class="section section-tint" id="publications" aria-labelledby="publications-heading">
+        <div class="shell">
+          <div class="section-heading split-heading"><div><p class="eyebrow">Research record</p><h2 id="publications-heading">Publications</h2></div><p class="section-note">The normalized record below keeps the source database complete while removing duplicate entries. Use the filters to scan by type or year.</p></div>
+          <div class="publication-controls" aria-label="Filter publications"><label>Type <select id="publication-type"><option>All</option><option>Journal</option><option>Conference</option></select></label><label>Year <select id="publication-year"><option>All</option></select></label><p class="result-count" id="publication-count" aria-live="polite"></p></div>
+          <div class="publication-list" id="publication-list"></div>
+        </div>
+      </section>
 
-<!-- Main container -->
-<div class="page-container">
-    
-<!-- wrapper -->
-<div class="bloc l-bloc wrapper" id="wrapper">
-	<div class="container bloc-no-padding-lg">
-		<div class="row" id="row">
-			<div class="text-start col-sm-12 col-12 col-md-4 text-lg-start aside divleft mt-3" id="aside">
-				<div class="side-div text-lg-start">
-					<div class="text-lg-start bio-base-profile">
-						<picture><source type="image/webp" srcset="img/lazyload-ph.png" data-srcset="img/IMG_1187.webp"><img src="img/lazyload-ph.png" data-src="img/IMG_1187.jpeg" class="img-fluid rounded-circle mb-4 float-md-none bio-base-profile-img-01 lazyload" alt="placeholder user" width="144" height="139"></picture>
-						<h1 class="float-lg-none text-lg-start text-sm-start text-start bold mb-0">
-							Tamás Pardy
-						</h1>
-						<ul class="list-unstyled mb-0">
-							<li>
-								<p class="mb-lg-1 mb-1">
-									<strong>Engineer | Senior Researcher | Founder</strong>
-								</p>
-								<p class="text-lg-start text-sm-start text-start">
-									I’m an engineer, scientist, educator focusing on biotechnology instrumentation and medical electrical devices, with over 10 years' experience
-								</p>
-							</li>
-							<li>
-								<a href="mailto:tamas.pardy@taltech.ee" class="btn btn-d btn-lg buttion mt-2">Let's Talk</a>
-							</li>
-						</ul>
-					</div>
-					<div class="mt-4 mt-md-0 d-md-block  d-none">
-						<p class="mb-0">
-							© 2025 Tamas Pardy<br>
-						</p>
-					</div>
-				</div>
-			</div>
-			<div class="text-start col-sm-12 col-lg-8 col-md-8 contener-main divright mt-md-3 mt-lg-3 mt-3" id="main">
-				<div class="row">
-					<div class="col-lg-12 col-md-12 col-sm-12 col-12">
-						<div class="bio-main-base-heading">
-							<h2 class="mb-0">
-								Social Media
-							</h2>
-						</div>
-					</div>
-					<div class="col-lg-12 col-md-12 col-sm-12 col-12 bio-main-base">
-						<div class="box-blue bgc-129 bio-card-square-sm">
-							<div class="text-start">
-								<span class="socialicon mb-2 fab fa-linkedin-in sm-linkedin"></span>
-							</div>
-							<div>
-								<p class="mb-0">
-									LinkedIn
-								</p>
-								<h4 class="mb-lg-0 mb-0">
-									tamás-p-628a2228
-								</h4>
-							</div><a href="https://www.linkedin.com/in/tamás-p-628a2228" class="btn btn-d btn-lg buttion" target="_blank">follow</a>
-						</div>
-						<div class="bio-card-square-sm box-green">
-							<div class="text-start">
-								<span class="socialicon mb-2 fab fa-orcid sm-whatsapp"></span>
-							</div>
-							<div>
-								<p class="mb-0">
-									Orcid
-								</p>
-								<h4 class="mb-0">
-									0000-0003-1360-4201
-								</h4>
-							</div><a href="https://orcid.org/0000-0003-1360-4201" class="btn btn-d btn-lg buttion mt-2" target="_blank">follow</a>
-						</div>
-						<div class="bgc-129 bio-card-square-sm box-purple">
-							<div class="text-start">
-								<span class="socialicon mb-2 fab fa-github sm-discord"></span>
-							</div>
-							<div>
-								<p class="mb-0">
-									Github
-								</p>
-								<h4 class="mb-lg-0 mb-0">
-									@m1n3r2
-								</h4>
-							</div><a href="https://github.com/m1n3r2" class="btn btn-d btn-lg buttion" target="_blank">follow</a>
-						</div>
-						<div class="box-space d-lg-block   d-none">
-						</div>
-						<div class="bgc-129 bio-card-square-sm box-gray">
-							<div class="text-start">
-								<span class="socialicon mb-2 ion ion-waterdrop sm-medium"></span>
-							</div>
-							<div>
-								<p class="mb-0">
-									Group website
-								</p>
-								<h4 class="mb-lg-0 mb-0">
-									droplets.taltech.ee
-								</h4>
-							</div><a href="https://droplets.taltech.ee" class="btn btn-d btn-lg buttion" target="_blank">follow</a>
-						</div>
-						<div class="bgc-129 bio-card-square-sm box-blue">
-							<div class="text-start">
-								<span class="socialicon mb-2 sm-linkedin ion ion-social-linkedin"></span>
-							</div>
-							<div>
-								<p class="mb-0">
-									Group LinkedIn
-								</p>
-								<h4 class="mb-lg-0 mb-0">
-									lab-on-a-chip
-								</h4>
-							</div><a href="https://www.linkedin.com/company/lab-on-a-chip" class="btn btn-d btn-lg buttion" target="_blank">follow</a>
-						</div>
-						<div class="bio-card-horizontal-md box-gray">
-							<div class="blocs-grid-container bio-card-base-side">
-								<div>
-									<span class="socialicon mb-2 fa fa-university"></span>
-									<p class="mb-0">
-										ETIS
-									</p>
-									<h4 class="mb-lg-0 mb-0">
-										Tamas_Pardy
-									</h4><a href="https://www.etis.ee/CV/Tamas_Pardy/eng/" class="btn btn-d btn-lg buttion mt-lg-3" target="_blank">follow</a>
-								</div>
-								<div>
-									<picture><source type="image/webp" srcset="img/lazyload-ph.png" data-srcset="img/IMP_2566.webp"><img src="img/lazyload-ph.png" data-src="img/IMP_2566.jpg" class="img-fluid float-md-end float-lg-end float-sm-end float-end img-rd-md bio-card-base-photo img-style lazyload" alt="placeholder image" width="109" height="163"></picture>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-lg-12 col-md-12 col-sm-12 col-12">
-						<div class="bio-main-base-heading">
-							<h2 class="mb-0">
-								My main interests
-							</h2>
-						</div>
-					</div>
-					<div class="col-lg-12 col-md-12 col-sm-12 col-12 bio-main-base">
-						<div class="box-gray box-text bio-card-square-md">
-							<div class="text-center text-lg-start mb-4">
-								<span class="socialicon-sm ion ion-waterdrop"></span>
-							</div>
-							<h2>
-								<i>"Biotech in droplets, for every lab!"</i>
-							</h2>
-							<p class="mb-md-4 mb-lg-5">
-								I’d like to bring down the entry barrier &nbsp;to droplet automation of biotechnology processes by making scalable, customizable, modular instrumentation.&nbsp;<br>
-							</p>
-							<p class="mb-0">
-								<a href="https://www.cogniflow.eu">Learn more</a>...
-							</p>
-						</div>
-					</div>
-				</div>
-				<div class="row mb-lg-5">
-					<div class="col-lg-12 col-md-12 col-sm-12 col-12">
-						<div class="bio-main-base-heading">
-							<h2 class="mb-0">
-								Projects gallery
-							</h2>
-							<p class="mb-3">
-								Below you’ll find my various projects - educational, technical etc.&nbsp;<br>Links to details are below.&nbsp;
-							</p>
-						</div>
-					</div>
-					<div class="col-lg-12 col-md-12 col-sm-12 col-12 bio-main-base">
-						<div class="bio-card-square-photo">
-							<picture><source type="image/webp" srcset="img/lazyload-ph.png" data-srcset="img/CogniFlow-Drop.webp"><img src="img/lazyload-ph.png" data-src="img/CogniFlow-Drop.png" class="img-fluid mx-auto d-block img-rd-md lazyload" alt="amusement%20park 02" width="368" height="211"></picture>
-							<p class="mb-3 p-wrapper-style">
-								<a href="https://www.cogniflow.eu" target="_blank">CogniFlow droplet biotech instrumentation platform</a><br>Role: lead architect (2019-2024), business lead (2024-)
-							</p>
-						</div>
-						<div class="bio-card-square-video">
-							<div class="ratio ratio-16x9 play">
-								<iframe class="embed-responsive-item lazyload" src="img/lazyload-ph.png" data-src="https://www.youtube.com/embed/93kWwaz5DxM?si=JrOoIkjS4Mw0D5al" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="">
-								</iframe>
-							</div>
-							<p class="mb-3 mb-lg-3 p-style">
-								<a href="https://moodle.taltech.ee/course/view.php?id=32189" target="_blank">IEE1860 BioMEMS (TalTech)</a><br>Role: main lecturer & course designer (2017-)
-							</p>
-						</div>
-						<div class="bio-card-square-video">
-							<picture><source type="image/webp" srcset="img/lazyload-ph.png" data-srcset="img/MG_3652_2-scaled.webp"><img class="img-fluid lazyload" src="img/lazyload-ph.png" data-src="img/MG_3652_2-scaled.jpg" alt="MG_3652_2 scaled" width="368" height="286"></picture>
-							<p class="mb-3 p-15-style">
-								<a href="https://selfdiagnostics.eu/rapid-pcr-covid-multitest/" target="_blank">Multitest pocket PCR</a> (Selfdiagnostics)<br>Role: engineering (2014-2024)
-							</p>
-						</div>
-						<div class="bio-card-square-photo">
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-lg-12 col-md-12 col-sm-12 col-12">
-						<div class="bio-main-base-heading">
-							<h2 class="mb-0">
-								Let’s meet!
-							</h2>
-						</div>
-					</div>
-					<div class="col">
-						<div class="row">
-							<div class="col">
-								<h3 class="mb-4 ">
-									TalTech, Tallinn, Estonia
-								</h3>
-								<div class="bio-card-base-map-lg">
-									<div class=" bio-card-square-map">
-										<iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="img/lazyload-ph.png" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2031.3408316189557!2d24.66819527770128!3d59.3940259058399!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4692950715508cdb%3A0x16e365bdbaea4469!2sEhitajate%20tee%205%2C%2019086%20Tallinn%2C%20Estonia!5e0!3m2!1sen!2sdk!4v1752758699808!5m2!1sen!2sdk" class="lazyload"><a href="https://www.maps.ie/distance-area-calculator.html">distance maps</a></iframe>
-										
-									</div>
-								</div>
-							</div>
-							<div class="col">
-									<h3 class="mb-4">
-										BME, Budapest, Hungary
-									</h3>
-									<div class=" bio-card-square-map html-widget-style">
-										<iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="img/lazyload-ph.png" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2696.8484974535445!2d19.05729007725941!3d47.47338169716618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741ddaa3514e031%3A0x22ab4283e147d415!2sBME%20Q%20Building!5e0!3m2!1sen!2sdk!4v1752760758012!5m2!1sen!2sdk" class="lazyload"><a href="https://www.maps.ie/distance-area-calculator.html">distance maps</a></iframe>
-										
-									</div>
-								</div>
-						</div>
-					</div>
-				</div>
-				<div class="row" id="space">
-							<div class="col-lg-12 col-md-12 col-sm-12 col-12">
-								<div class="tital">
-								</div>
-							</div>
-						</div>
-			</div>
-		</div>
-	</div>
-</div>
-<!-- wrapper END -->
+      <section class="section shell" id="experience" aria-labelledby="experience-heading">
+        <div class="section-heading split-heading"><div><p class="eyebrow">Experience and education</p><h2 id="experience-heading">Building systems, teams and the next generation.</h2></div><p class="section-note">Engineering leadership across university research, deeptech product development and medical-device delivery.</p></div>
+        <div class="career-layout"><div><h3 class="subheading">Experience</h3><ol class="timeline" id="experience-list"></ol></div><div><h3 class="subheading">Education</h3><div class="education-list" id="education-list"></div></div></div>
+      </section>
 
-<!-- ScrollToTop Button -->
-<button aria-label="Scroll to top button" class="bloc-button btn btn-d scrollToTop" onclick="scrollToTarget('1',this)"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 32 32"><path class="scroll-to-top-btn-icon" d="M30,22.656l-14-13-14,13"/></svg></button>
-<!-- ScrollToTop Button END-->
+      <section class="section section-ink" id="service" aria-labelledby="service-heading">
+        <div class="shell"><div class="section-heading split-heading"><div><p class="eyebrow">Teaching and service</p><h2 id="service-heading">Knowledge is part of the infrastructure.</h2></div><p class="section-note">Teaching, supervision and professional service that make technical communities more capable and connected.</p></div><div class="service-layout"><div><h3 class="subheading">Professional service</h3><ul class="service-list" id="service-list"></ul></div><div><h3 class="subheading">Courses</h3><div class="compact-grid" id="teaching-grid"></div><h3 class="subheading subheading-spaced">Supervision</h3><div class="compact-grid" id="supervision-grid"></div></div></div></div>
+      </section>
 
+      <section class="section shell" id="capabilities" aria-labelledby="capabilities-heading">
+        <div class="section-heading"><p class="eyebrow">Capabilities and recognition</p><h2 id="capabilities-heading">The toolkit behind the work.</h2></div><div class="capability-layout"><div class="skill-cloud" id="skills" aria-label="Capabilities"></div><div class="recognition-grid"><div><h3 class="subheading">Patents</h3><ul class="simple-list" id="patent-list"></ul></div><div><h3 class="subheading">Recognition</h3><ul class="simple-list" id="award-list"></ul></div></div></div>
+      </section>
 
-</div>
-<!-- Main container END -->
-    
+      <section class="section fun-section" aria-labelledby="fun-heading"><div class="shell fun-card"><div><p class="eyebrow">Just for fun</p><h2 id="fun-heading"><span id="fun-title">Short stories by AI</span></h2><p id="fun-detail">A lighter corner for experiments in storytelling, imagination and the unexpected edges of engineering practice.</p></div><a id="fun-link" class="button button-light" href="https://pardynova-engineering.notion.site/?source=copy_link" target="_blank" rel="noreferrer">Visit the lighter corner ↗</a></div></section>
+    </main>
 
-
-<!-- Additional JS -->
-<script src="./js/bootstrap.bundle.min.js?5841"></script>
-<script src="./js/blocs.min.js?8339"></script>
-<script src="./js/lazysizes.min.js" defer></script><!-- Additional JS END -->
-
-
-</body>
+    <footer class="site-footer" id="connect"><div class="shell footer-grid"><div><p class="eyebrow">Continue the conversation</p><h2>Curious about the machinery behind the result?</h2></div><div><p class="footer-copy">The public record is also available through the linked research, company, ORCID and professional profiles.</p><div class="social-links" id="social-links"></div></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> Tamás Pardy</span><span>Designed for clarity · Built as a lightweight static page</span></div></footer>
+    <noscript><div class="noscript-note">This portfolio uses a small amount of JavaScript to keep the project and publication record searchable. Please enable JavaScript to view the complete record.</div></noscript>
+    <script src="content.js" defer></script><script src="app.js" defer></script>
+  </body>
 </html>
