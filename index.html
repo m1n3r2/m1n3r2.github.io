@@ -1,76 +1,97 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Professional portfolio of Tamás Pardy: biomedical engineer, researcher, educator and deeptech founder.">
-    <meta name="theme-color" content="#f4f0e8">
-    <title>Tamás Pardy — Engineering biotech instrumentation</title>
-    <link rel="icon" href="favicon.png">
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="brand" href="#top" aria-label="Tamás Pardy home"><span class="brand-mark">TP</span><span class="brand-name">Tamás Pardy</span></a>
-        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#experience">Career</a><a href="#service">Teaching &amp; service</a>
-        </nav>
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
-        <a class="header-cta" href="#connect">Connect <span aria-hidden="true">↗</span></a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tamás Pardy: biomedical engineer, researcher, educator and deeptech founder. Droplet microfluidics, medical devices, instrumentation.">
+  <meta name="theme-color" content="#06080a">
+  <title>Tamás Pardy — Biotech in droplets</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Home">TP</a>
+  <nav id="nav" aria-label="Sections">
+    <a href="#ventures">Ventures</a>
+    <a href="#rd">R&amp;D</a>
+    <a href="#education">Education</a>
+    <a href="#cv">CV</a>
+  </nav>
+  <a class="btn btn-solid" href="#connect" data-connect>Connect</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <canvas id="droplets" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="tag">Tallinn · Budapest</p>
+        <h1 id="name">Tamás<br>Pardy</h1>
+        <p class="role">Assistant Professor · Founder · Biomedical engineer</p>
+        <p class="lede">I build instruments that put lab-grade biotech in every lab: droplet microfluidics, medical devices and the electronics and AI that run them.</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#connect" data-connect>Connect</a>
+          <a class="btn" href="#ventures">See the work ↓</a>
+        </div>
       </div>
-    </header>
+      <figure class="portrait">
+        <picture><source srcset="img/IMP_2566.webp" type="image/webp"><img src="img/IMP_2566.jpg" alt="Tamás Pardy" width="667" height="1000" fetchpriority="high"></picture>
+      </figure>
+    </div>
+    <div class="wrap stats" id="stats"></div>
+  </section>
 
-    <main id="top">
-      <section class="hero shell" id="about" aria-labelledby="profile-name">
-        <div class="hero-copy">
-          <p class="eyebrow">Engineering biotech instrumentation for more accessible laboratories</p>
-          <h1 id="profile-name">Tamás Pardy</h1>
-          <p class="hero-role" id="profile-role">Assistant Professor · Deeptech founder · Biomedical engineer</p>
-          <p class="hero-location" id="profile-location">Tallinn, Estonia · Budapest, Hungary</p>
-          <p class="hero-intro" id="profile-intro">I am a biomedical engineer, researcher and educator working at the intersection of droplet microfluidics, medical devices and intelligent instrumentation.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#projects">Explore the work <span aria-hidden="true">↓</span></a><a class="button button-quiet" href="#connect">Public links <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <aside class="hero-aside" aria-label="Professional focus">
-          <figure class="profile-photo"><img src="img/IMP_2566.jpg" alt="Portrait of Tamás Pardy in a laboratory setting"><figcaption>Biomedical engineer · researcher · educator</figcaption></figure>
-          <div class="quote-card"><span class="quote-mark">“</span><p id="profile-quote">Biotech in droplets, for every lab.</p></div>
-          <div class="focus-card"><p class="kicker">At a glance</p><ul id="focus-list"></ul></div>
-        </aside>
-      </section>
+  <section id="ventures" class="wrap sec" aria-labelledby="h-ventures">
+    <header class="sec-head"><span class="num">01</span><h2 id="h-ventures">Ventures</h2><p>Where research becomes product.</p></header>
+    <div class="grid2" id="ventures-grid"></div>
+  </section>
 
-      <section class="metrics-band" aria-label="Portfolio snapshot"><div class="shell metrics" id="metrics"></div></section>
+  <section id="rd" class="wrap sec" aria-labelledby="h-rd">
+    <header class="sec-head"><span class="num">02</span><h2 id="h-rd">R&amp;D</h2><p>Funded research and the papers behind it.</p></header>
+    <h3 class="sub">Projects</h3>
+    <div class="grid2" id="projects-grid"></div>
+    <h3 class="sub">Publications <small id="pub-count"></small></h3>
+    <div class="chips" id="pub-filter" role="group" aria-label="Filter publications"></div>
+    <ol class="pubs" id="pub-list"></ol>
+    <button class="btn more" id="pub-more" type="button">Show all</button>
+  </section>
 
-      <section class="section shell" id="projects" aria-labelledby="projects-heading">
-        <div class="section-heading split-heading"><div><p class="eyebrow">Selected work</p><h2 id="projects-heading">Projects with a path from research to use.</h2></div><p class="section-note">A record of platforms, funded research and teaching projects spanning droplet automation, diagnostics, BioMEMS and sustainable electronics.</p></div>
-        <div class="filters" id="project-filters" aria-label="Filter projects"></div><p class="result-count" id="project-count" aria-live="polite"></p><div class="project-grid" id="project-grid"></div>
-      </section>
+  <section id="education" class="wrap sec" aria-labelledby="h-edu">
+    <header class="sec-head"><span class="num">03</span><h2 id="h-edu">Education</h2><p>Teaching, supervision and service.</p></header>
+    <h3 class="sub">Teaching</h3>
+    <ul class="rows" id="teach-list"></ul>
+    <h3 class="sub">Supervision</h3>
+    <ul class="rows" id="sup-list"></ul>
+    <h3 class="sub">Services</h3>
+    <ul class="rows" id="svc-list"></ul>
+  </section>
 
-      <section class="section section-tint" id="publications" aria-labelledby="publications-heading">
-        <div class="shell">
-          <div class="section-heading split-heading"><div><p class="eyebrow">Research record</p><h2 id="publications-heading">Publications</h2></div><p class="section-note">The normalized record below keeps the source database complete while removing duplicate entries. Use the filters to scan by type or year.</p></div>
-          <div class="publication-controls" aria-label="Filter publications"><label>Type <select id="publication-type"><option>All</option><option>Journal</option><option>Conference</option></select></label><label>Year <select id="publication-year"><option>All</option></select></label><p class="result-count" id="publication-count" aria-live="polite"></p></div>
-          <div class="publication-list" id="publication-list"></div>
-        </div>
-      </section>
+  <section id="cv" class="wrap sec" aria-labelledby="h-cv">
+    <header class="sec-head"><span class="num">04</span><h2 id="h-cv">CV</h2><p>Experience, degrees, patents, recognition.</p></header>
+    <h3 class="sub">Experience</h3>
+    <ol class="rows" id="exp-list"></ol>
+    <h3 class="sub">Education</h3>
+    <ul class="rows" id="deg-list"></ul>
+    <div class="grid2 cv-cols">
+      <div><h3 class="sub">Patents</h3><ul class="rows" id="pat-list"></ul></div>
+      <div><h3 class="sub">Recognition</h3><ul class="rows" id="awd-list"></ul></div>
+    </div>
+    <h3 class="sub">Skills</h3>
+    <div class="chips static" id="skills"></div>
+  </section>
+</main>
 
-      <section class="section shell" id="experience" aria-labelledby="experience-heading">
-        <div class="section-heading split-heading"><div><p class="eyebrow">Experience and education</p><h2 id="experience-heading">Building systems, teams and the next generation.</h2></div><p class="section-note">Engineering leadership across university research, deeptech product development and medical-device delivery.</p></div>
-        <div class="career-layout"><div><h3 class="subheading">Experience</h3><ol class="timeline" id="experience-list"></ol></div><div><h3 class="subheading">Education</h3><div class="education-list" id="education-list"></div></div></div>
-      </section>
+<footer id="connect" class="foot">
+  <div class="wrap">
+    <h2>Connect</h2>
+    <div class="links" id="links"></div>
+    <p class="fine">© <span id="year"></span> Tamás Pardy</p>
+  </div>
+</footer>
 
-      <section class="section section-ink" id="service" aria-labelledby="service-heading">
-        <div class="shell"><div class="section-heading split-heading"><div><p class="eyebrow">Teaching and service</p><h2 id="service-heading">Knowledge is part of the infrastructure.</h2></div><p class="section-note">Teaching, supervision and professional service that make technical communities more capable and connected.</p></div><div class="service-layout"><div><h3 class="subheading">Professional service</h3><ul class="service-list" id="service-list"></ul></div><div><h3 class="subheading">Courses</h3><div class="compact-grid" id="teaching-grid"></div><h3 class="subheading subheading-spaced">Supervision</h3><div class="compact-grid" id="supervision-grid"></div></div></div></div>
-      </section>
-
-      <section class="section shell" id="capabilities" aria-labelledby="capabilities-heading">
-        <div class="section-heading"><p class="eyebrow">Capabilities and recognition</p><h2 id="capabilities-heading">The toolkit behind the work.</h2></div><div class="capability-layout"><div class="skill-cloud" id="skills" aria-label="Capabilities"></div><div class="recognition-grid"><div><h3 class="subheading">Patents</h3><ul class="simple-list" id="patent-list"></ul></div><div><h3 class="subheading">Recognition</h3><ul class="simple-list" id="award-list"></ul></div></div></div>
-      </section>
-
-      <section class="section fun-section" aria-labelledby="fun-heading"><div class="shell fun-card"><div><p class="eyebrow">Just for fun</p><h2 id="fun-heading"><span id="fun-title">Short stories by AI</span></h2><p id="fun-detail">A lighter corner for experiments in storytelling, imagination and the unexpected edges of engineering practice.</p></div><a id="fun-link" class="button button-light" href="https://pardynova-engineering.notion.site/?source=copy_link" target="_blank" rel="noreferrer">Visit the lighter corner ↗</a></div></section>
-    </main>
-
-    <footer class="site-footer" id="connect"><div class="shell footer-grid"><div><p class="eyebrow">Continue the conversation</p><h2>Curious about the machinery behind the result?</h2></div><div><p class="footer-copy">The public record is also available through the linked research, company, ORCID and professional profiles.</p><div class="social-links" id="social-links"></div></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> Tamás Pardy</span><span>Designed for clarity · Built as a lightweight static page</span></div></footer>
-    <noscript><div class="noscript-note">This portfolio uses a small amount of JavaScript to keep the project and publication record searchable. Please enable JavaScript to view the complete record.</div></noscript>
-    <script src="content.js" defer></script><script src="app.js" defer></script>
-  </body>
+<noscript><p class="wrap" style="padding:2rem 0">Enable JavaScript to see the full record.</p></noscript>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
 </html>

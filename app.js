@@ -1,232 +1,165 @@
-const { profile, links, metrics, projects, publications, experience, education, service, teaching, supervision, patents, awards, skills, fun } = window.PORTFOLIO;
+(() => {
+  const P = window.PORTFOLIO;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const put = (id, html) => { $(id).innerHTML = html; };
+  const ext = 'target="_blank" rel="noopener noreferrer"';
 
-const byId = (id) => document.getElementById(id);
-const make = (tag, className = '', text = '') => {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text) element.textContent = text;
-  return element;
-};
-const link = (label, href, className = 'text-link') => {
-  const anchor = make('a', className, label);
-  anchor.href = href;
-  anchor.target = '_blank';
-  anchor.rel = 'noreferrer';
-  return anchor;
-};
-const add = (parent, ...children) => children.forEach((child) => child && parent.append(child));
-const pill = (text, tone = '') => make('span', `pill ${tone}`.trim(), text);
+  /* stats (count-up) */
+  put('#stats', P.metrics.map(m =>
+    `<div class="stat rv"><b data-v="${esc(m.value)}">${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join(''));
 
-function renderProfile() {
-  byId('profile-name').textContent = profile.name;
-  byId('profile-role').textContent = profile.role;
-  byId('profile-location').textContent = profile.location;
-  byId('profile-intro').textContent = profile.intro;
-  byId('profile-quote').textContent = profile.quote;
-  const focus = byId('focus-list');
-  profile.focus.forEach((item) => focus.append(make('li', '', item)));
-  const linkGroups = [
-    ['LinkedIn', links.linkedin], ['GitHub', links.github], ['ORCID', links.orcid],
-    ['ETIS profile', links.etis], ['Research group', links.research], ['CogniFlow', links.company]
-  ];
-  const socials = byId('social-links');
-  linkGroups.forEach(([label, href]) => socials.append(link(label, href, 'social-link')));
-}
+  /* ventures */
+  put('#ventures-grid', P.ventures.map(v => `
+    <a class="card venture rv" href="${esc(v.link)}" ${ext}>
+      <span class="meta">${esc(v.period)} · ${esc(v.role)}</span>
+      <h4>${esc(v.name)}</h4>
+      <p>${esc(v.line)}</p>
+      <ul>${v.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+      <span class="go">Visit</span>
+    </a>`).join(''));
 
-function renderMetrics() {
-  const target = byId('metrics');
-  metrics.forEach((metric) => {
-    const item = make('div', 'metric');
-    add(item, make('strong', '', metric.value), make('span', '', metric.label));
-    target.append(item);
-  });
-}
+  /* projects (research only; ventures hold the commercial ones) */
+  const card = p => `
+    <a class="card rv" href="${esc(p.link)}" ${ext}>
+      <span class="meta">${esc(p.period)} · ${esc(p.status)}</span>
+      <h4>${esc(p.title)}</h4>
+      <p>${esc(p.subtitle)}</p>
+      <p class="fund">${esc(p.role)}${p.funding ? ' · ' + esc(p.funding) : ''}</p>
+      <span class="go">Details</span>
+    </a>`;
+  put('#projects-grid', P.projects.filter(p => !p.venture).map(card).join(''));
 
-function renderProjects(filter = 'All') {
-  const target = byId('project-grid');
-  target.replaceChildren();
-  projects.filter((project) => filter === 'All' || project.category === filter).forEach((project) => {
-    const article = make('article', 'project-card');
-    const header = make('div', 'card-header');
-    add(header, make('span', 'kicker', project.period), pill(project.status, 'status'));
-    const title = make('h3', '', project.title);
-    const subtitle = make('p', 'card-subtitle', project.subtitle);
-    const meta = make('div', 'card-meta');
-    add(meta, pill(project.category), pill(project.type));
-    const summary = make('p', '', project.summary);
-    const details = make('details', 'details');
-    const summaryLabel = make('summary', '', 'Project details');
-    const body = make('div', 'details-body');
-    add(body, make('p', '', project.role), make('p', '', project.outcomes));
-    if (project.funding) body.append(make('p', 'muted', project.funding));
-    if (project.link) body.append(link('Open public project link ↗', project.link));
-    details.append(summaryLabel, body);
-    add(article, header, title, subtitle, meta, summary, details);
-    target.append(article);
-  });
-  byId('project-count').textContent = `${target.children.length} of ${projects.length} projects shown`;
-}
-
-function renderProjectFilters() {
-  const target = byId('project-filters');
-  const filters = ['All', ...new Set(projects.map((project) => project.category))];
-  filters.forEach((filter, index) => {
-    const button = make('button', `filter-button${index === 0 ? ' is-active' : ''}`, filter);
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      target.querySelectorAll('button').forEach((item) => item.classList.remove('is-active'));
-      button.classList.add('is-active');
-      renderProjects(filter);
-    });
-    target.append(button);
-  });
-}
-
-function publicationRow(publication) {
-  const item = make('article', 'publication-row');
-  const year = make('span', 'publication-year', String(publication.year));
-  const body = make('div', 'publication-body');
-  const title = make('h3', '', publication.title);
-  const meta = make('p', 'publication-meta', `${publication.venue} · ${publication.type}`);
-  const authors = make('p', 'muted', publication.authors);
-  body.append(title, meta, authors);
-  if (publication.doi) body.append(link(`DOI ${publication.doi} ↗`, `https://doi.org/${publication.doi}`, 'doi-link'));
-  add(item, year, body);
-  return item;
-}
-
-function renderPublications() {
-  const type = byId('publication-type').value;
-  const year = byId('publication-year').value;
-  const filtered = publications.filter((publication) => (type === 'All' || publication.type === type) && (year === 'All' || String(publication.year) === year));
-  const target = byId('publication-list');
-  target.replaceChildren(...filtered.map(publicationRow));
-  byId('publication-count').textContent = `${filtered.length} records shown · ${window.PORTFOLIO.publicationSourceCounts.normalizedUniqueRecords} unique records normalized from the source databases`;
-}
-
-function renderPublicationControls() {
-  const years = [...new Set(publications.map((publication) => publication.year))].sort((a, b) => b - a);
-  const select = byId('publication-year');
-  years.forEach((year) => {
-    const option = make('option', '', String(year));
-    option.value = String(year);
-    select.append(option);
-  });
-  byId('publication-type').addEventListener('change', renderPublications);
-  select.addEventListener('change', renderPublications);
-}
-
-function renderExperience() {
-  const target = byId('experience-list');
-  experience.forEach((record) => {
-    const item = make('li', 'timeline-item');
-    add(item, make('span', 'timeline-period', record.period), make('div', 'timeline-copy', ''));
-    const copy = item.lastElementChild;
-    add(copy, make('h3', '', record.title), make('p', 'timeline-org', record.organization), make('p', 'muted', record.detail));
-    target.append(item);
-  });
-}
-
-function renderEducation() {
-  const target = byId('education-list');
-  education.forEach((record) => {
-    const item = make('article', 'education-card');
-    add(item, make('span', 'kicker', record.period), make('h3', '', record.degree), make('p', 'timeline-org', record.organization), make('p', 'muted', record.detail));
-    target.append(item);
-  });
-}
-
-function renderService() {
-  const target = byId('service-list');
-  service.forEach((record) => {
-    const item = make('li', 'service-item');
-    add(item, make('span', 'kicker', record.period), make('div', '', ''));
-    const copy = item.lastElementChild;
-    add(copy, make('h3', '', record.role), make('p', 'muted', record.organization));
-    target.append(item);
-  });
-}
-
-function renderTeaching() {
-  const target = byId('teaching-grid');
-  teaching.forEach((record) => {
-    const item = make('article', 'compact-card');
-    add(item, make('h3', '', record.title), make('p', 'timeline-org', record.organization), make('p', 'muted', record.detail));
-    target.append(item);
-  });
-}
-
-function renderSupervision() {
-  const target = byId('supervision-grid');
-  supervision.forEach((record) => {
-    const item = make('article', 'compact-card supervision-card');
-    add(item, make('p', 'kicker', record.status), make('h3', '', record.name), make('p', 'muted', record.detail));
-    target.append(item);
-  });
-}
-
-function renderPatentsAwards() {
-  const patentTarget = byId('patent-list');
-  patents.forEach((patent) => {
-    const item = make('li', 'simple-item');
-    add(item, make('h3', '', patent.title), make('p', 'muted', `${patent.identifier} · ${patent.date}`), link('Patent record ↗', patent.link));
-    patentTarget.append(item);
-  });
-  const awardTarget = byId('award-list');
-  awards.forEach((award) => {
-    const item = make('li', 'simple-item');
-    add(item, make('h3', '', award.title), make('p', 'muted', `${award.issuer} · ${award.date}`), make('p', '', award.detail));
-    awardTarget.append(item);
-  });
-}
-
-function renderSkills() {
-  const target = byId('skills');
-  skills.forEach((skill) => target.append(pill(skill)));
-}
-
-function renderFun() {
-  byId('fun-title').textContent = fun.title;
-  byId('fun-detail').textContent = fun.detail;
-  byId('fun-link').replaceWith(link('Visit the lighter corner ↗', fun.link, 'text-link'));
-}
-
-function initMenu() {
-  const header = document.querySelector('.site-header');
-  const toggle = byId('nav-toggle');
-  const nav = byId('site-nav');
-  const setMenuState = (open) => {
-    header.classList.toggle('menu-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  /* publications */
+  const pubs = P.publications;
+  put('#pub-count', pubs.length);
+  const types = ['All', 'Journal', 'Conference'];
+  let type = 'All', expanded = false;
+  const LIMIT = 8;
+  const renderPubs = () => {
+    const rows = pubs.filter(p => type === 'All' || p.type === type);
+    put('#pub-list', rows.map((p, i) => {
+      const t = p.doi ? `<a href="https://doi.org/${esc(p.doi)}" ${ext}>${esc(p.title)}</a>` : `<span>${esc(p.title)}</span>`;
+      return `<li ${!expanded && i >= LIMIT ? 'hidden' : ''}><span class="y">${p.year}</span><span>${t}<span class="v">${esc(p.venue)} · ${esc(p.authors)}</span></span></li>`;
+    }).join(''));
+    const more = $('#pub-more');
+    more.hidden = rows.length <= LIMIT;
+    more.textContent = expanded ? 'Show less' : `Show all ${rows.length}`;
+    document.querySelectorAll('#pub-filter .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.t === type));
   };
-  toggle.addEventListener('click', () => setMenuState(toggle.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('click', (event) => {
-    if (event.target.closest('a')) setMenuState(false);
+  put('#pub-filter', types.map(t => `<button class="chip" type="button" data-t="${t}" aria-pressed="false">${t}</button>`).join(''));
+  $('#pub-filter').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    type = b.dataset.t; expanded = false; renderPubs();
   });
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 920) setMenuState(false);
+  $('#pub-more').addEventListener('click', () => { expanded = !expanded; renderPubs(); });
+  renderPubs();
+
+  /* list helper */
+  const row = (when, what, sub) =>
+    `<li class="rv"><span class="when">${esc(when)}</span><span class="what"><b>${what}</b>${sub ? `<span>${sub}</span>` : ''}</span></li>`;
+
+  put('#teach-list', P.teaching.map(t => {
+    const m = t.detail.match(/^(Since \d{4}|\d{4}(?:–\d{4})?)(?: · )?(.*)$/);
+    const when = m ? m[1] : 'Annual', rest = m ? m[2] : t.detail;
+    return row(when, `${esc(t.title)} <span style="display:inline;color:var(--mute);font-weight:400">· ${esc(t.organization)}</span>`, esc(rest));
+  }).join(''));
+  put('#sup-list', P.supervision.map(s => row(s.status, esc(s.name), esc(s.detail))).join(''));
+  put('#svc-list', P.service.map(s => row(s.period, esc(s.role), esc(s.organization))).join(''));
+
+  put('#exp-list', P.experience.map(e => row(e.period, `${esc(e.title)} · ${esc(e.organization)}`, esc(e.detail))).join(''));
+  put('#deg-list', P.education.map(e => row(e.period, `${esc(e.degree)} · ${esc(e.organization)}`, esc(e.detail))).join(''));
+  put('#pat-list', P.patents.map(p => row(p.date.replace('Priority ', ''), `<a href="${esc(p.link)}" ${ext}>${esc(p.title)}</a>`, esc(p.identifier))).join(''));
+  put('#awd-list', P.awards.map(a => row(a.date, esc(a.title), `${esc(a.issuer)} · ${esc(a.detail)}`)).join(''));
+  put('#skills', P.skills.map(s => `<span class="chip">${esc(s)}</span>`).join(''));
+
+  /* connect */
+  const L = P.links;
+  const links = [['LinkedIn', L.linkedin], ['ORCID', L.orcid], ['ETIS', L.etis], ['GitHub', L.github], ['CogniFlow', L.company], ['TalTech Droplets', L.research]];
+  put('#links', links.map(([n, h], i) => `<a class="btn ${i ? '' : 'btn-solid'}" href="${esc(h)}" ${ext}>${n} ↗</a>`).join(''));
+  $('#year').textContent = new Date().getFullYear();
+
+  /* reveal with stagger */
+  const rv = [...document.querySelectorAll('.rv')];
+  rv.forEach(el => {
+    const sibs = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
+    el.style.setProperty('--d', Math.min(sibs.indexOf(el), 6) * 0.06 + 's');
   });
-}
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.classList.contains('stat')) count(e.target.querySelector('b')); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+  rv.forEach(el => io.observe(el));
 
-function init() {
-  initMenu();
-  renderProfile();
-  renderMetrics();
-  renderProjectFilters();
-  renderProjects();
-  renderPublicationControls();
-  renderPublications();
-  renderExperience();
-  renderEducation();
-  renderService();
-  renderTeaching();
-  renderSupervision();
-  renderPatentsAwards();
-  renderSkills();
-  renderFun();
-  byId('year').textContent = new Date().getFullYear();
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce-motion');
-}
+  /* count-up: animates the first number found in the value */
+  function count(el) {
+    const m = el.dataset.v.match(/\d[\d,.]*/); if (!m || reduce) return;
+    const end = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length, t0 = performance.now();
+    const tick = t => {
+      const k = Math.min((t - t0) / 1100, 1), v = end * (1 - Math.pow(1 - k, 3));
+      el.textContent = el.dataset.v.replace(m[0], v.toFixed(dec));
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = el.dataset.v;
+    };
+    requestAnimationFrame(tick);
+  }
 
-document.addEventListener('DOMContentLoaded', init);
+  /* header state + active section */
+  const bar = $('.bar');
+  addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 10), { passive: true });
+  const links2 = [...document.querySelectorAll('#nav a')];
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links2.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => so.observe(s));
+
+  /* card spotlight */
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest?.('.card'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+  });
+
+  /* hero: droplet stream (water-in-oil droplets through a channel) */
+  const cv = $('#droplets'), cx = cv.getContext('2d');
+  let W, H, drops = [], run = true, last = 0;
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  };
+  const lanes = () => [0.2, 0.5, 0.8].map(f => H * f);
+  const spawn = (x) => {
+    const ys = lanes(), y = ys[Math.floor(Math.random() * ys.length)];
+    drops.push({ x, y, r: 4 + Math.random() * 9, v: 28 + Math.random() * 40, ph: Math.random() * 6.28, a: 3 + Math.random() * 6 });
+  };
+  const frame = t => {
+    if (!run) return;
+    const dt = Math.min((t - last) / 1000, 0.05); last = t;
+    cx.clearRect(0, 0, W, H);
+    // channels
+    cx.strokeStyle = 'rgba(92,242,193,.07)'; cx.lineWidth = 1;
+    lanes().forEach(y => { cx.beginPath(); cx.moveTo(0, y - 22); cx.lineTo(W, y - 22); cx.moveTo(0, y + 22); cx.lineTo(W, y + 22); cx.stroke(); });
+    if (Math.random() < dt * 3.2) spawn(-20);
+    drops = drops.filter(d => d.x < W + 30);
+    drops.forEach(d => {
+      d.x += d.v * dt;
+      const y = d.y + Math.sin(d.x / 90 + d.ph) * d.a;
+      const g = cx.createRadialGradient(d.x - d.r * .3, y - d.r * .3, 0, d.x, y, d.r);
+      g.addColorStop(0, 'rgba(180,255,230,.55)'); g.addColorStop(1, 'rgba(92,242,193,.12)');
+      cx.fillStyle = g; cx.strokeStyle = 'rgba(92,242,193,.65)'; cx.lineWidth = 1;
+      cx.beginPath(); cx.arc(d.x, y, d.r, 0, 6.283); cx.fill(); cx.stroke();
+    });
+    requestAnimationFrame(frame);
+  };
+  size(); addEventListener('resize', size);
+  if (reduce) { for (let i = 0; i < 28; i++) { spawn(Math.random() * W); } drops.forEach(d => d.v = 0); run = true; frame(0); run = false; }
+  else {
+    for (let i = 0; i < 28; i++) spawn(Math.random() * W);
+    new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was) { last = performance.now(); requestAnimationFrame(frame); } }).observe(cv);
+    requestAnimationFrame(frame);
+  }
+
+  /* connect buttons scroll to footer */
+  document.querySelectorAll('[data-connect]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); $('#connect').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }));
+})();
