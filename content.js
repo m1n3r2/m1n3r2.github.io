@@ -29,6 +29,7 @@ const PORTFOLIO = {
   ],
   projects: [
     {
+      venture: 'cogniflow',
       title: 'DROPLETFACTORY',
       subtitle: 'Fast, Accessible Droplet-Assisted Design of Novel Cell Factories',
       period: '2026–2028',
@@ -94,6 +95,7 @@ const PORTFOLIO = {
       link: 'https://taltech-droplets.notion.site/PRG620-CogniFlow-Cyte-Cognitronic-Lab-on-a-Chip-System-for-Highly-Automated-Flow-Cytometry-3078897c177080c98cbcf70cf33444c8?source=copy_link'
     },
     {
+      venture: 'selfdiagnostics',
       title: 'Multitest pocket PCR',
       subtitle: 'Portable molecular diagnostics instrumentation',
       period: '2014–2024',
@@ -103,6 +105,26 @@ const PORTFOLIO = {
       role: 'Medical device engineer · senior/lead engineer',
       summary: 'Designed and released electronics, thermal control, enclosure, microfluidics and user-safety elements for a handheld PCR platform.',
       outcomes: 'Supported design verification, certification and technical customer-facing work for a portable point-of-care system.',
+      link: 'https://selfdiagnostics.eu/rapid-pcr-covid-multitest/'
+    }
+  ],
+  ventures: [
+    {
+      id: 'cogniflow',
+      name: 'CogniFlow',
+      role: 'Co-founder · CEO',
+      period: '2025–present',
+      line: 'TalTech spin-off turning droplet biotech into automated, accessible instruments.',
+      points: ['Droplet generation, imaging and sorting platform', 'CogniFlow-Drop and CogniFlow-Cyte product lines', 'EIC Pre-Accelerator funded market entry'],
+      link: 'https://www.cogniflow.eu'
+    },
+    {
+      id: 'selfdiagnostics',
+      name: 'Selfdiagnostics',
+      role: 'Medical device engineer → Senior engineer',
+      period: '2014–2025',
+      line: 'Handheld molecular diagnostics, from first prototype to certified device.',
+      points: ['Electronics, thermal control, enclosure, microfluidics', 'Design verification and certification', 'Multitest pocket PCR platform'],
       link: 'https://selfdiagnostics.eu/rapid-pcr-covid-multitest/'
     }
   ],
